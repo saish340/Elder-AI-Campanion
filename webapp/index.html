@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="AI Elder Companion - Your friendly voice companion for health and emotional support">
+    <meta name="theme-color" content="#2196F3">
+    
+    <title>Elder Companion</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        
+        <!-- ==================== LANGUAGE SELECTOR ==================== -->
+        <div class="language-selector">
+            <button id="langEn" class="lang-btn active" onclick="setLanguage('en')">🇬🇧 English</button>
+            <button id="langHi" class="lang-btn" onclick="setLanguage('hi')">🇮🇳 हिंदी</button>
+            <button id="langMr" class="lang-btn" onclick="setLanguage('mr')">🇮🇳 मराठी</button>
+        </div>
+        
+        <!-- ==================== HEADER ==================== -->
+        <header class="header">
+            <h1 class="app-title">❤️ <span data-i18n="appTitle">Elder Companion</span></h1>
+            <p class="greeting" data-i18n="greeting">Hello! How can I help you today?</p>
+            <div class="status-bar">
+                <span id="statusDot" class="status-dot"></span>
+                <span id="statusText" class="status-text">Ready to help</span>
+            </div>
+        </header>
+        
+        <!-- ==================== MAIN BUTTONS ==================== -->
+        <main class="main-buttons">
+            
+            <!-- Talk to Me Button -->
+            <button id="talkBtn" class="action-card talk-card" aria-label="Start conversation">
+                <span class="card-icon">🎙️</span>
+                <div class="card-content">
+                    <div class="card-title" data-i18n="talkTitle">Talk to Me</div>
+                    <div class="card-subtitle" data-i18n="talkSubtitle">I'm here to listen and chat</div>
+                </div>
+            </button>
+            
+            <!-- Medicine Reminders Button -->
+            <button id="medicineBtn" class="action-card medicine-card" aria-label="Medicine reminders">
+                <span class="card-icon">💊</span>
+                <div class="card-content">
+                    <div class="card-title" data-i18n="medicineTitle">Medicine Reminders</div>
+                    <div class="card-subtitle" data-i18n="medicineSubtitle">Never miss your medications</div>
+                </div>
+            </button>
+            
+            <!-- Emergency Button -->
+            <button id="emergencyBtn" class="action-card emergency-card" aria-label="Emergency help">
+                <span class="card-icon">🚨</span>
+                <div class="card-content">
+                    <div class="card-title" data-i18n="emergencyTitle">I Need Help</div>
+                    <div class="card-subtitle" data-i18n="emergencySubtitle">Alert your caregiver</div>
+                </div>
+            </button>
+            
+            <!-- Status Button -->
+            <button id="statusBtn" class="action-card status-card" aria-label="View health status">
+                <span class="card-icon">📊</span>
+                <div class="card-content">
+                    <div class="card-title" data-i18n="statusTitle">My Status</div>
+                    <div class="card-subtitle" data-i18n="statusSubtitle">View your health summary</div>
+                </div>
+            </button>
+            
+        </main>
+        
+        <!-- ==================== FOOTER ==================== -->
+        <footer class="footer">
+            <p id="connectionStatus" class="connection-status">🟡 Connecting...</p>
+        </footer>
+        
+    </div>
+    
+    <!-- ==================== CONVERSATION PANEL ==================== -->
+    <div id="conversationArea" class="conversation-area">
+        <div class="conversation-header">
+            <h3>💬 Conversation</h3>
+            <button id="closeConversation" class="close-btn" aria-label="Close conversation">✕</button>
+        </div>
+        
+        <div id="emotionIndicator" class="emotion-indicator">
+            <span id="currentEmotionEmoji">😊</span>
+            <span id="currentEmotionText">Detecting mood...</span>
+        </div>
+        
+        <div id="messages" class="messages">
+            <!-- Messages appear here -->
+        </div>
+        
+        <div class="input-area">
+            <button id="micButton" class="mic-button">
+                🎤 Tap to Speak
+            </button>
+            
+            <!-- Always Listening Toggle -->
+            <div class="always-listen-toggle">
+                <label class="switch">
+                    <input type="checkbox" id="continuousToggle">
+                    <span class="slider"></span>
+                </label>
+                <span>Always Listening Mode (say "Hey Companion")</span>
+            </div>
+            
+            <p class="voice-hint">Or type your message below:</p>
+            <div class="text-input-row">
+                <input type="text" id="textInput" placeholder="Type a message..." aria-label="Message input">
+                <button id="sendBtn" class="send-btn">Send</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- ==================== MEDICINE REMINDERS MODAL ==================== -->
+    <div id="medicineModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2>💊 Medicine Reminders</h2>
+                <button class="close-btn" aria-label="Close">✕</button>
+            </div>
+            <div class="modal-body">
+                
+                <!-- Current Time Display -->
+                <div class="time-display">
+                    <div class="time-label">Current Time</div>
+                    <div id="timeValue" class="time-value">--:-- --</div>
+                    <div id="dateValue" class="date-value">Loading...</div>
+                </div>
+                
+                <!-- Add Reminder Button -->
+                <button id="addReminderBtn" class="add-reminder-btn">
+                    ➕ Add Medicine Reminder
+                </button>
+                
+                <!-- Reminders List -->
+                <div class="reminders-list">
+                    <h3>Your Reminders</h3>
+                    <div id="remindersList">
+                        <!-- Reminders appear here -->
+                        <p style="text-align: center; color: #9E9E9E;">No reminders yet. Add your first medicine reminder!</p>
+                    </div>
+                </div>
+                
+                <!-- Voice Reminder Toggle -->
+                <div class="setting-item">
+                    <span>🔔 Voice Reminders</span>
+                    <label class="switch">
+                        <input type="checkbox" checked>
+                        <span class="slider"></span>
+                    </label>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+    
+    <!-- ==================== STATUS MODAL ==================== -->
+    <div id="statusModal" class="modal">
+        <div class="modal-content modal-large">
+            <div class="modal-header">
+                <h2>📊 My Health Status</h2>
+                <button class="close-btn" aria-label="Close">✕</button>
+            </div>
+            <div class="modal-body">
+                
+                <!-- Risk Score -->
+                <div class="risk-card">
+                    <div class="risk-label">Overall Health Risk</div>
+                    <div id="riskCircle" class="risk-circle">
+                        <span id="riskScore" class="risk-score">25</span>
+                        <span class="risk-max">/ 100</span>
+                    </div>
+                    <div id="riskStatus" class="risk-status">LOW RISK</div>
+                    <div id="riskDescription" class="risk-description">Everything looks good!</div>
+                </div>
+                
+                <!-- Emotion Summary -->
+                <div class="emotion-card">
+                    <h3>😊 Today's Mood History</h3>
+                    <div class="emotion-grid">
+                        <div class="emotion-item">
+                            <span class="emotion-emoji">😊</span>
+                            <span class="emotion-label">Happy</span>
+                            <span id="happyCount" class="emotion-count">0</span>
+                        </div>
+                        <div class="emotion-item">
+                            <span class="emotion-emoji">😐</span>
+                            <span class="emotion-label">Neutral</span>
+                            <span id="neutralCount" class="emotion-count">0</span>
+                        </div>
+                        <div class="emotion-item">
+                            <span class="emotion-emoji">😢</span>
+                            <span class="emotion-label">Sad</span>
+                            <span id="sadCount" class="emotion-count">0</span>
+                        </div>
+                        <div class="emotion-item">
+                            <span class="emotion-emoji">😰</span>
+                            <span class="emotion-label">Distressed</span>
+                            <span id="distressedCount" class="emotion-count">0</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Medicine Compliance -->
+                <div class="compliance-card">
+                    <h3>💊 Medicine Compliance</h3>
+                    <div class="compliance-stats">
+                        <span id="compliancePercent" class="compliance-percent">100%</span>
+                        <div class="compliance-info">
+                            <p>Today's Compliance</p>
+                            <p id="complianceStats">0 of 0 taken today</p>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div id="complianceProgress" class="progress-fill" style="width: 100%"></div>
+                    </div>
+                </div>
+                
+                <!-- Caregiver Contact -->
+                <div class="caregiver-card">
+                    <span class="caregiver-icon">👨‍⚕️</span>
+                    <div class="caregiver-info">
+                        <div class="caregiver-label">Emergency Contact</div>
+                        <div id="caregiverPhone" class="caregiver-phone">+1234567890</div>
+                    </div>
+                    <button id="editCaregiverBtn" class="edit-btn" aria-label="Edit caregiver phone">✏️</button>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+    
+    <!-- ==================== EMERGENCY MODAL ==================== -->
+    <div id="emergencyModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-body emergency-modal">
+                <div class="emergency-icon-large">🚨</div>
+                <h2>Emergency Alert</h2>
+                <p>Your caregiver will be notified immediately.</p>
+                <p class="emergency-question">Do you need help right now?</p>
+                <div class="emergency-buttons">
+                    <button id="btnEmergencyYes" class="btn-yes">
+                        ✅ Yes, Alert My Caregiver
+                    </button>
+                    <button id="btnEmergencyNo" class="btn-no">
+                        ❌ No, I'm Okay
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- JavaScript -->
+    <script src="js/app.js"></script>
+    
+</body>
+</html>
